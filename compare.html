@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="apple-mobile-web-app-capable" content="no"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23E8A33D%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2728%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%2314262E%27%3EHU%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#14262E">
+<title>Compare date ranges – Help University dashboard</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("hu-theme")||""}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="cmp">
+<header>
+  <div class="top"><div><h1>Compare date ranges</h1><p class="sub" id="sub"></p></div><a class="btn ghost back" href="index.html">&larr; Dashboard</a></div>
+</header>
+<div class="filterbar">
+  <div class="fbrow cmpbar">
+    <div class="rng" id="rngA"><span class="tg tgA" aria-hidden="true">A</span>
+      <label>Range A<select id="perA"></select></label><label class="ft">From<select id="fromA"></select></label><label class="ft">To<select id="toA"></select></label></div>
+    <button class="btn ghost" id="swap" title="Swap A and B" aria-label="Swap ranges A and B">&#8646;</button>
+    <div class="rng" id="rngB"><span class="tg tgB" aria-hidden="true">B</span>
+      <label>Range B<select id="perB"></select></label><label class="ft">From<select id="fromB"></select></label><label class="ft">To<select id="toB"></select></label></div>
+    <button class="btn ghost" id="filterToggle" aria-expanded="false" aria-controls="fsec">Filters<span id="filterCount"></span></button>
+    <button class="iconbtn" id="settingsBtn" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="fsec" id="fsec" role="group" aria-label="Filters shared by both ranges">
+    <label>Faculty<select id="faculty"></select></label><label>Level<select id="level"></select></label><label>Study mode<select id="mode"></select></label><label>Programme<select id="programme"></select></label>
+    <label>Team<select id="team"></select></label><label>Sales rep<select id="rep"></select></label><label>Channel<select id="channel"></select></label><button class="btn ghost" id="clear">Clear filters</button>
+  </div>
+  <div class="pop" id="settings" role="dialog" aria-label="Settings" hidden>
+    <h3>Theme</h3><div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
+  </div>
+</div>
+<main>
+  <p class="status" id="status" role="status"></p>
+  <section class="panel"><h2>Key figures: A against B</h2><p class="note">Both ranges use the filters above. Change shows A relative to B (green is better).</p><div class="scroll"><table id="cmpTable" class="cmpt"></table></div></section>
+  <div class="rtabs" id="grp" role="group" aria-label="Chart group"></div>
+  <p class="note" id="fnote"></p>
+  <div id="pairs"></div>
+  <footer id="foot">All figures are randomly generated for demonstration and do not describe real Help University results.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="compare.js"></script>
+<script>boot();</script>
+</body>
+</html>
